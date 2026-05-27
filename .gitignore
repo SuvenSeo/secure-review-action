@@ -1,0 +1,4 @@
+node_modules/
+secure-review-findings.json
+secure-review-results.sarif
+*.log

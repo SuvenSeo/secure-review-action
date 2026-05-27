@@ -1,0 +1,30 @@
+{
+  "name": "secure-review-action",
+  "version": "0.1.0",
+  "description": "A security-focused AI code review GitHub Action with static checks, bounded context, and structured PR findings.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test",
+    "pretest": "npm run build",
+    "smoke": "node dist/index.js",
+    "lint": "npm run build && node --check dist/index.js"
+  },
+  "keywords": [
+    "github-action",
+    "security",
+    "code-review",
+    "anthropic",
+    "semgrep",
+    "sarif"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "typescript": "^6.0.3"
+  }
+}

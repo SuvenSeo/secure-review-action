@@ -1,0 +1,38 @@
+name: secure-review-action demo
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  security-events: write
+
+jobs:
+  security-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run secure review action
+        uses: ./
+        with:
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          max-input-chars: "60000"
+          max-findings: "25"
+          output-json: secure-review-findings.json
+          output-sarif: secure-review-results.sarif
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: secure-review-results.sarif
+      - name: Upload structured findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: secure-review-findings
+          path: |
+            secure-review-findings.json
+            secure-review-results.sarif
