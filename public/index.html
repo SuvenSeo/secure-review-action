@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="secure-review-action is a deterministic security code review GitHub Action with SARIF, PR comments, Semgrep, and dependency audit support.">
+    <title>secure-review-action</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">secure-review-action</a>
+      <nav aria-label="Primary">
+        <a href="https://github.com/SuvenSeo/secure-review-action">GitHub</a>
+        <a href="#usage">Usage</a>
+        <a href="#outputs">Outputs</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">GitHub Action security review</p>
+          <h1>Deterministic pull request security findings without sending code to external analysis APIs.</h1>
+          <p class="lede">Run built-in checks, optional Semgrep, npm audit, PR comments, JSON artifacts, and SARIF upload from one focused developer-tooling action.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/SuvenSeo/secure-review-action">View repository</a>
+            <a class="button secondary" href="#usage">Copy workflow</a>
+          </div>
+        </div>
+
+        <div class="review-visual" aria-label="Example review finding summary">
+          <div class="visual-header">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="finding critical">
+            <strong>critical</strong>
+            <span>Possible hardcoded token</span>
+          </div>
+          <div class="finding high">
+            <strong>high</strong>
+            <span>Shell command uses interpolated input</span>
+          </div>
+          <div class="finding high">
+            <strong>high</strong>
+            <span>SQL string built with concatenation</span>
+          </div>
+          <div class="sarif-line">SARIF + JSON artifacts written</div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="grid">
+          <article>
+            <h2>Security-first scope</h2>
+            <p>Rules focus on secrets, command execution, unsafe dynamic code, injection-prone patterns, and dependency alerts.</p>
+          </article>
+          <article>
+            <h2>PR-aware comments</h2>
+            <p>Patch mapping limits inline review comments to changed right-side lines so GitHub review publishing stays reliable.</p>
+          </article>
+          <article>
+            <h2>No external analysis API</h2>
+            <p>The action is deterministic by default and keeps source review inside GitHub Actions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="usage" class="content">
+        <h2>Workflow</h2>
+        <pre><code>name: Security review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  security-events: write
+
+jobs:
+  secure-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SuvenSeo/secure-review-action@v0.1.0
+        with:
+          max-findings: "25"
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: secure-review-results.sarif</code></pre>
+      </section>
+
+      <section id="outputs" class="content compact">
+        <h2>Outputs</h2>
+        <ul>
+          <li>Pull request summary comment</li>
+          <li>Inline comments for high-confidence changed-line findings</li>
+          <li><code>secure-review-findings.json</code></li>
+          <li><code>secure-review-results.sarif</code></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

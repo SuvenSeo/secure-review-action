@@ -18,8 +18,6 @@ jobs:
       - name: Run secure review action
         uses: ./
         with:
-          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
-          max-input-chars: "60000"
           max-findings: "25"
           output-json: secure-review-findings.json
           output-sarif: secure-review-results.sarif

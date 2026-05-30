@@ -1,22 +1,11 @@
 name: secure-review-action
-description: Security-focused AI code review for pull requests using static checks, bounded context, and Anthropic review.
+description: Security-focused code review for pull requests using deterministic checks, dependency audit, Semgrep, and SARIF.
 author: secure-review-action
 inputs:
-  anthropic-api-key:
-    description: Anthropic API key. Prefer secrets.ANTHROPIC_API_KEY.
-    required: false
   github-token:
     description: GitHub token used to read PR metadata and publish comments.
     required: false
     default: ${{ github.token }}
-  model:
-    description: Anthropic model to use for bounded AI review.
-    required: false
-    default: claude-3-5-haiku-20241022
-  max-input-chars:
-    description: Maximum sanitized repository context characters sent to the LLM.
-    required: false
-    default: "60000"
   max-findings:
     description: Maximum findings to publish or write.
     required: false
@@ -26,7 +15,7 @@ inputs:
     required: false
     default: "false"
   dry-run:
-    description: Run analyzers and write artifacts without publishing PR comments or requiring Anthropic.
+    description: Run analyzers and write artifacts without publishing PR comments.
     required: false
     default: "false"
   target-path:
@@ -53,3 +42,6 @@ outputs:
 runs:
   using: node20
   main: dist/index.js
+branding:
+  icon: shield
+  color: red

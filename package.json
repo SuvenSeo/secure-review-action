@@ -1,7 +1,7 @@
 {
   "name": "secure-review-action",
   "version": "0.1.0",
-  "description": "A security-focused AI code review GitHub Action with static checks, bounded context, and structured PR findings.",
+  "description": "A security-focused code review GitHub Action with deterministic checks, Semgrep integration, dependency audit, and SARIF output.",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -14,7 +14,6 @@
     "github-action",
     "security",
     "code-review",
-    "anthropic",
     "semgrep",
     "sarif"
   ],
